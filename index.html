@@ -398,15 +398,17 @@
     background:var(--cream);
     overflow:hidden;
   }
-  .guide-video-frame video{
+  .guide-video-frame video,
+  .guide-video-frame iframe{
     width:100%;
-    aspect-ratio:16/9;
+    aspect-ratio:9/16;
     display:block;
     background:#000;
     object-fit:cover;
+    border:0;
   }
   .video-placeholder{
-    aspect-ratio:16/9;
+    aspect-ratio:9/16;
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -427,14 +429,14 @@
   }
   .video-placeholder p{ font-size:13px; margin:0; }
 
-  /* Lưới video cho mục Áo không dây / Áo quây */
+  /* Lưới video cho mục Áo không dây / Áo quây - video dọc nên giới hạn bề ngang */
   .guide-video-grid{
     display:grid;
     grid-template-columns:1fr;
     gap:18px;
     margin-top:20px;
   }
-  .guide-video-item{ }
+  .guide-video-item{ max-width:340px; width:100%; margin:0 auto; }
   .guide-video-title{
     margin-top:10px;
     font-size:14.5px;
@@ -614,33 +616,37 @@
         <div class="guide-video-grid">
           <div class="guide-video-item">
             <div class="guide-video-frame" data-video-id="ao-quay-fs03">
-              <video controls preload="none" playsinline poster="videos/ao-quay-fs03.jpg">
-                <source src="videos/ao-quay-fs03.mp4" type="video/mp4">
-              </video>
+              <div class="video-placeholder">
+                <div class="play-icon">&#9658;</div>
+                <p>Sắp có mặt</p>
+              </div>
             </div>
             <div class="guide-video-title">Áo quây FS03</div>
           </div>
           <div class="guide-video-item">
             <div class="guide-video-frame" data-video-id="ao-cai-truoc-video">
-              <video controls preload="none" playsinline poster="videos/ao-cai-truoc.jpg">
-                <source src="videos/ao-cai-truoc.mp4" type="video/mp4">
-              </video>
+              <div class="video-placeholder">
+                <div class="play-icon">&#9658;</div>
+                <p>Sắp có mặt</p>
+              </div>
             </div>
             <div class="guide-video-title">Áo cài trước</div>
           </div>
           <div class="guide-video-item">
             <div class="guide-video-frame" data-video-id="ao-don">
-              <video controls preload="none" playsinline poster="videos/ao-don.jpg">
-                <source src="videos/ao-don.mp4" type="video/mp4">
-              </video>
+              <div class="video-placeholder">
+                <div class="play-icon">&#9658;</div>
+                <p>Sắp có mặt</p>
+              </div>
             </div>
             <div class="guide-video-title">Áo độn</div>
           </div>
           <div class="guide-video-item">
             <div class="guide-video-frame" data-video-id="ao-quay-fs04">
-              <video controls preload="none" playsinline poster="videos/ao-quay-fs04.jpg">
-                <source src="videos/ao-quay-fs04.mp4" type="video/mp4">
-              </video>
+              <div class="video-placeholder">
+                <div class="play-icon">&#9658;</div>
+                <p>Sắp có mặt</p>
+              </div>
             </div>
             <div class="guide-video-title">Áo quây FS04</div>
           </div>
@@ -782,6 +788,29 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && guideLightbox.classList.contains('open')) closeGuideLightbox();
+  });
+
+  // ----- Video hướng dẫn (Áo không dây / Áo quây) -----
+  // Nàng đăng video lên YouTube ở chế độ "Không công khai" (Unlisted), sau đó
+  // copy ID video (đoạn chữ+số sau "v=" hoặc sau "youtu.be/") và dán vào giữa
+  // hai dấu nháy '' bên dưới, đúng ô ứng với tên video. Lưu lại và đẩy code
+  // lên là video hiện ra ngay, không cần sửa gì thêm ở chỗ khác.
+  const guideVideoIds = {
+    'ao-quay-fs03': 'pXZmRRrUph8',        // Áo quây FS03
+    'ao-cai-truoc-video': 'QJAQMoJWcC4',  // Áo cài trước
+    'ao-don': 'bxRyDCRgXyQ',               // Áo độn
+    'ao-quay-fs04': 'g1lch1ntKak'          // Áo quây FS04
+  };
+
+  document.querySelectorAll('.guide-video-frame').forEach(frame => {
+    const key = frame.dataset.videoId;
+    const ytId = guideVideoIds[key];
+    if (ytId) {
+      frame.innerHTML =
+        '<iframe src="https://www.youtube-nocookie.com/embed/' + ytId + '" ' +
+        'title="Video hướng dẫn" loading="lazy" allowfullscreen ' +
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>';
+    }
   });
 
   // ----- Form submission to Google Sheets via Google Apps Script -----
