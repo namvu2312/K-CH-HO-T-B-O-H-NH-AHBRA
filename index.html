@@ -398,6 +398,13 @@
     background:var(--cream);
     overflow:hidden;
   }
+  .guide-video-frame video{
+    width:100%;
+    aspect-ratio:16/9;
+    display:block;
+    background:#000;
+    object-fit:cover;
+  }
   .video-placeholder{
     aspect-ratio:16/9;
     display:flex;
@@ -607,37 +614,33 @@
         <div class="guide-video-grid">
           <div class="guide-video-item">
             <div class="guide-video-frame" data-video-id="ao-quay-fs03">
-              <div class="video-placeholder">
-                <div class="play-icon">&#9658;</div>
-                <p>Sắp có mặt</p>
-              </div>
+              <video controls preload="none" playsinline poster="videos/ao-quay-fs03.jpg">
+                <source src="videos/ao-quay-fs03.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="guide-video-title">Áo quây FS03</div>
           </div>
           <div class="guide-video-item">
             <div class="guide-video-frame" data-video-id="ao-cai-truoc-video">
-              <div class="video-placeholder">
-                <div class="play-icon">&#9658;</div>
-                <p>Sắp có mặt</p>
-              </div>
+              <video controls preload="none" playsinline poster="videos/ao-cai-truoc.jpg">
+                <source src="videos/ao-cai-truoc.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="guide-video-title">Áo cài trước</div>
           </div>
           <div class="guide-video-item">
             <div class="guide-video-frame" data-video-id="ao-don">
-              <div class="video-placeholder">
-                <div class="play-icon">&#9658;</div>
-                <p>Sắp có mặt</p>
-              </div>
+              <video controls preload="none" playsinline poster="videos/ao-don.jpg">
+                <source src="videos/ao-don.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="guide-video-title">Áo độn</div>
           </div>
           <div class="guide-video-item">
             <div class="guide-video-frame" data-video-id="ao-quay-fs04">
-              <div class="video-placeholder">
-                <div class="play-icon">&#9658;</div>
-                <p>Sắp có mặt</p>
-              </div>
+              <video controls preload="none" playsinline poster="videos/ao-quay-fs04.jpg">
+                <source src="videos/ao-quay-fs04.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="guide-video-title">Áo quây FS04</div>
           </div>
